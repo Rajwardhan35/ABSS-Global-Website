@@ -55,19 +55,19 @@ export function WhyABSS() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-8">
-                    <span className="font-mono text-xs text-[#d9282f] tracking-widest font-semibold">
+                    <span className="font-mono text-xs text-[#7A5C18] tracking-widest font-semibold">
                       {pillar.number}
                     </span>
                     <Icon
                       size={24}
-                      className="text-[#5e635f] group-hover:text-[#d9282f] transition-colors"
+                      className="text-[#5E5A4F] group-hover:text-[#7A5C18] transition-colors"
                       strokeWidth={1.5}
                     />
                   </div>
                   <h3 className="text-xl font-bold text-[#202322] mb-3 tracking-tight">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-[#5e635f] leading-relaxed">
+                  <p className="text-sm text-[#5E5A4F] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

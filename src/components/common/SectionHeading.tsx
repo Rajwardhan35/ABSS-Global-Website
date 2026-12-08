@@ -28,19 +28,19 @@ export function SectionHeading({
       <div className={centered ? '' : 'max-w-2xl'}>
         <p
           className={`eyebrow ${
-            light ? 'text-[#f08583]' : 'text-[#d9282f]'
+            light ? 'text-abss-gold' : 'text-abss-amber'
           } ${centered ? 'justify-center' : ''}`}
         >
           {eyebrow}
         </p>
-        <h2 className={`${light ? 'text-white' : 'text-[#202322]'}`}>
+        <h2 className={`${light ? 'text-abss-light' : 'text-abss-text'}`}>
           {title}
         </h2>
       </div>
       {description && (
         <p
           className={`text-sm md:text-base leading-relaxed max-w-md ${
-            light ? 'text-gray-300' : 'text-[#696e69]'
+            light ? 'text-abss-light-muted' : 'text-abss-muted'
           } ${centered ? 'mx-auto mt-4' : 'mb-2'}`}
         >
           {description}

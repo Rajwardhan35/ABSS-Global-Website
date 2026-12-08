@@ -51,13 +51,14 @@ export function Lightbox({
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Visual reference preview"
+      aria-label="Product imagery preview"
       onClick={onClose}
     >
       {/* Close button */}
       <button
+        type="button"
         onClick={onClose}
-        className="absolute top-6 right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
         aria-label="Close preview"
       >
         <X size={22} />
@@ -65,11 +66,12 @@ export function Lightbox({
 
       {/* Navigation - Previous */}
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           handlePrev();
         }}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
+        className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
         aria-label="Previous image"
       >
         <ChevronLeft size={24} />
@@ -77,31 +79,37 @@ export function Lightbox({
 
       {/* Main Image Container */}
       <div
-        className="max-w-4xl max-h-[80vh] flex flex-col items-center justify-center"
+        className="max-w-4xl max-h-[80vh] px-10 sm:px-16 flex flex-col items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
         <img
           src={currentImage.src}
           alt={currentImage.alt}
+          width={800}
+          height={800}
+          decoding="async"
           className="max-w-full max-h-[70vh] object-contain rounded shadow-2xl"
         />
         <div className="mt-4 text-center">
           <p className="text-white font-sans text-sm font-medium">
             {currentImage.label}
           </p>
-          <p className="text-gray-400 font-mono text-xs uppercase tracking-wider mt-1">
-            {currentImage.disclaimer}
-          </p>
+          {currentImage.disclaimer && (
+            <p className="text-gray-300 text-xs uppercase tracking-wider mt-1">
+              {currentImage.disclaimer}
+            </p>
+          )}
         </div>
       </div>
 
       {/* Navigation - Next */}
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           handleNext();
         }}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
+        className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:ring-2 focus:ring-white"
         aria-label="Next image"
       >
         <ChevronRight size={24} />

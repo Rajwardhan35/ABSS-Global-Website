@@ -1,45 +1,171 @@
 import { VerifiedProduct } from '../types';
 
-/**
- * STRICTLY VERIFIED PRODUCTS (4 ONLY)
- * Only products explicitly verified by the client are rendered publicly.
- * Descriptions are strictly factual and do not claim unverified capabilities or applications.
- */
 export const verifiedProducts: VerifiedProduct[] = [
   {
-    id: 'cold-pressed-almond-oil',
-    name: 'Cold Pressed Almond Oil',
+    id: 'groundnut-oil',
+    name: 'Groundnut Oil',
     category: 'Oil Products',
-    description: 'Cold pressed almond oil available for wholesale enquiry. Trade specifications and order requirements can be discussed with our team.',
-    image: 'https://images.pexels.com/photos/57042/pexels-photo-57042.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    accent: 'from-[#b97946] to-[#553421]',
-    tradeStatus: 'Available for wholesale enquiry',
-  },
-  {
-    id: 'cold-pressed-groundnut-oil',
-    name: 'Cold Pressed Groundnut Oil',
-    category: 'Oil Products',
-    description: 'Cold pressed groundnut oil available for wholesale enquiry. Trade specifications and order requirements can be discussed with our team.',
-    image: 'https://images.pexels.com/photos/1295572/pexels-photo-1295572.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    description:
+      'Groundnut oil from the ABSS product range, presented for wholesale and commercial requirements.',
+    image: '/products/groundnut-oil.jpg',
+    imageWidth: 792,
+    imageHeight: 851,
     accent: 'from-[#d9a84b] to-[#715024]',
     tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
   },
+
+  {
+    id: 'almond-oil',
+    name: 'Almond Oil',
+    category: 'Oil Products',
+    description:
+      'Almond oil from the ABSS product range, available for wholesale and commercial enquiries.',
+    image: '/products/almond-oil.jpg',
+    imageWidth: 775,
+    imageHeight: 777,
+    accent: 'from-[#b97946] to-[#553421]',
+    tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
+  },
+
+  {
+    id: 'flaxseed-oil',
+    name: 'Flaxseed Oil',
+    category: 'Oil Products',
+    description:
+      'Flaxseed oil from the ABSS product range, presented for wholesale and commercial requirements.',
+    image: '/products/flaxseed-oil.jpg',
+    imageWidth: 737,
+    imageHeight: 776,
+    accent: 'from-[#8d743d] to-[#443617]',
+    tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
+  },
+
+  {
+    id: 'mustard-oil',
+    name: 'Mustard Oil',
+    category: 'Oil Products',
+    description:
+      'Mustard oil from the ABSS product range, available for wholesale and commercial enquiries.',
+    image: '/products/mustard-oil.jpg',
+    imageWidth: 747,
+    imageHeight: 842,
+    accent: 'from-[#a86b2b] to-[#4b2b16]',
+    tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
+  },
+
   {
     id: 'safflower-oil',
     name: 'Safflower Oil',
     category: 'Oil Products',
-    description: 'Safflower oil available for wholesale enquiry. Trade specifications and order requirements can be discussed with our team.',
-    image: 'https://images.pexels.com/photos/39281916/pexels-photo-39281916.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    accent: 'from-[#bb4d2c] to-[#481d18]',
+    description:
+      'Safflower oil from the ABSS product range, presented for wholesale and commercial requirements.',
+    image: '/products/safflower-oil.jpg',
+    imageWidth: 757,
+    imageHeight: 842,
+    accent: 'from-[#d89b24] to-[#754c0e]',
     tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
   },
+
   {
-    id: 'coconut-copra',
-    name: 'Coconut Copra',
-    category: 'Agricultural Commodities',
-    description: 'Coconut copra agricultural commodity available for wholesale enquiry. Trade specifications and order requirements can be discussed with our team.',
-    image: 'https://images.pexels.com/photos/8995296/pexels-photo-8995296.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    accent: 'from-[#8c6a42] to-[#312419]',
+    id: 'coconut-oil',
+    name: 'Coconut Oil',
+    category: 'Oil Products',
+    description:
+      'Coconut oil from the ABSS product range, available for wholesale and commercial enquiries.',
+    image: '/products/coconut-oil.jpg',
+    imageWidth: 737,
+    imageHeight: 816,
+    accent: 'from-[#eee8d5] to-[#91876b]',
     tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
+  },
+
+  {
+    id: 'sesame-oil',
+    name: 'Sesame Oil',
+    category: 'Oil Products',
+    description:
+      'Sesame oil from the ABSS product range, presented for wholesale and commercial requirements.',
+    image: '/products/sesame-oil.jpg',
+    imageWidth: 760,
+    imageHeight: 816,
+    accent: 'from-[#9d6d2f] to-[#4c3218]',
+    tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
+  },
+
+  {
+    id: 'sunflower-oil',
+    name: 'Sunflower Oil',
+    category: 'Oil Products',
+    description:
+      'Sunflower oil from the ABSS product range, available for wholesale and commercial enquiries.',
+    image: '/products/sunflower-oil.jpg',
+    imageWidth: 776,
+    imageHeight: 817,
+    accent: 'from-[#c68c28] to-[#63430e]',
+    tradeStatus: 'Available for wholesale enquiry',
+    specifications: {
+      purityGrade: '[SPECIFICATION TO CONFIRM]',
+      packaging: '[PACK SIZE TO CONFIRM]',
+      moq: '[MOQ TO CONFIRM]',
+      shelfLife: '[SHELF LIFE TO CONFIRM]',
+      storage:
+        'Store sealed in a cool, dry place away from direct sunlight.',
+    },
   },
 ];

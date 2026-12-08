@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { SectionHeading } from '../common/SectionHeading';
+import { useState, useMemo } from 'react';
 import { ProductCard } from './ProductCard';
 import { ProductModal } from './ProductModal';
 import { verifiedProducts } from '../../data/products';
@@ -11,18 +10,39 @@ interface ProductCatalogProps {
 
 export function ProductCatalog({ onEnquireProduct }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [activeModalProduct, setActiveModalProduct] = useState<VerifiedProduct | null>(null);
+  const [activeModalProduct, setActiveModalProduct] =
+    useState<VerifiedProduct | null>(null);
 
-  const categories = [
-    { id: 'all', label: 'All Verified (4)' },
-    { id: 'Oil Products', label: 'Oil Products (3)' },
-    { id: 'Agricultural Commodities', label: 'Agricultural Commodities (1)' },
-  ];
+  const uniqueCategories = useMemo(
+    () => Array.from(new Set(verifiedProducts.map((product) => product.category))),
+    []
+  );
+
+  const hasMultipleCategories = uniqueCategories.length > 1;
+
+  const categories = useMemo(
+    () => [
+      {
+        id: 'all',
+        label: `All Products (${verifiedProducts.length})`,
+      },
+      ...uniqueCategories.map((category) => ({
+        id: category,
+        label: `${category} (${
+          verifiedProducts.filter((product) => product.category === category)
+            .length
+        })`,
+      })),
+    ],
+    [uniqueCategories]
+  );
 
   const filteredProducts =
-    selectedCategory === 'all'
+    !hasMultipleCategories || selectedCategory === 'all'
       ? verifiedProducts
-      : verifiedProducts.filter((p) => p.category === selectedCategory);
+      : verifiedProducts.filter(
+          (product) => product.category === selectedCategory
+        );
 
   const handleEnquireFromModal = (product: VerifiedProduct) => {
     setActiveModalProduct(null);
@@ -30,46 +50,58 @@ export function ProductCatalog({ onEnquireProduct }: ProductCatalogProps) {
   };
 
   return (
-    <section id="products" className="section-space bg-[#f7f6f2]">
+    <section
+      id="products"
+      className="section-space bg-abss-surface"
+    >
       <div className="page-width">
-        <SectionHeading
-          eyebrow="Verified Product Catalog"
-          title={
-            <>
-              Products for wholesale <br />
-              <em>and commercial requirements.</em>
-            </>
-          }
-          description="ABSS Global Corporation offers cold pressed almond oil, cold pressed groundnut oil, safflower oil, and coconut copra for wholesale enquiry. Specifications and order requirements can be discussed with our team."
-        />
+        {/* Section heading with intro text directly underneath */}
+        <div className="max-w-2xl mb-10 md:mb-12 reveal">
+          <p className="eyebrow text-abss-amber">ABSS Product Range</p>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 sm:gap-3 mb-12 border-b border-[#dedbd2] pb-4">
-          {categories.map((cat) => {
-            const isActive = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-none transition-all ${
-                  isActive
-                    ? 'bg-[#202a24] text-white font-semibold'
-                    : 'bg-[#ece9e1] text-[#5e635f] hover:text-[#202322] hover:bg-[#dedbd2]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+          <h2 className="font-serif font-normal tracking-[-0.01em] text-abss-text !mb-4">
+            Products for wholesale <br />
+            and commercial requirements.
+          </h2>
+
+          <p className="text-[1.0625rem] leading-[1.65] text-abss-muted max-w-[60ch] !mb-0">
+            Explore the ABSS Global Corporation oil product range. Select a
+            product to view details or send a wholesale enquiry.
+          </p>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {filteredProducts.map((product) => (
+        {/* Category filters: shown only when more than one category exists */}
+        {hasMultipleCategories && (
+          <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-abss-border pb-5">
+            {categories.map((category) => {
+              const isActive = selectedCategory === category.id;
+
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`px-4 py-2.5 text-xs uppercase tracking-[0.1em] font-semibold transition-colors border ${
+                    isActive
+                      ? 'bg-abss-dark border-abss-dark text-abss-light'
+                      : 'bg-transparent border-abss-border text-abss-muted hover:border-abss-amber hover:text-abss-text'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Product grid: 4 columns >=1100px, 2 columns below */}
+        <div className="grid grid-cols-2 min-[1100px]:grid-cols-4 gap-4 sm:gap-6">
+          {filteredProducts.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
+              revealIndex={index}
+              showCategory={hasMultipleCategories}
               onSelect={setActiveModalProduct}
               onEnquire={onEnquireProduct}
             />
@@ -77,7 +109,7 @@ export function ProductCatalog({ onEnquireProduct }: ProductCatalogProps) {
         </div>
       </div>
 
-      {/* Product Detail Modal */}
+      {/* Product detail modal */}
       <ProductModal
         product={activeModalProduct}
         onClose={() => setActiveModalProduct(null)}

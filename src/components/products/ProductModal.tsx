@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, MoveUpRight, Info } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { VerifiedProduct } from '../../types';
 
 interface ProductModalProps {
@@ -8,22 +8,32 @@ interface ProductModalProps {
   onEnquire: (product: VerifiedProduct) => void;
 }
 
-export function ProductModal({ product, onClose, onEnquire }: ProductModalProps) {
+export function ProductModal({
+  product,
+  onClose,
+  onEnquire,
+}: ProductModalProps) {
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
     };
+
     if (product) {
       window.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     }
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, [product, onClose]);
 
-  if (!product) return null;
+  if (!product) {
+    return null;
+  }
 
   return (
     <div
@@ -34,86 +44,108 @@ export function ProductModal({ product, onClose, onEnquire }: ProductModalProps)
       onClick={onClose}
     >
       <div
-        className="bg-[#f7f6f2] w-full max-w-2xl border border-[#dedbd2] relative shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
+        className="bg-abss-surface w-full max-w-3xl border border-abss-border relative shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        onClick={(event) => event.stopPropagation()}
       >
-        {/* Close Button */}
+
+        {/* Close button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 text-[#202322] hover:bg-[#d9282f] hover:text-white flex items-center justify-center transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9282f]"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-abss-dark/90 text-abss-light hover:bg-abss-gold hover:text-abss-text flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-abss-gold"
           aria-label="Close product details modal"
         >
-          <X size={20} />
+          <X size={19} />
         </button>
 
-        {/* Modal Content (Scrollable) */}
         <div className="overflow-y-auto">
-          {/* Product Reference Image Banner */}
-          <div className="relative aspect-[16/9] w-full bg-[#dedbd2]">
+
+          {/* Product image */}
+          <div className="relative aspect-[16/8] w-full bg-abss-tile">
+
             <img
               src={product.image}
-              alt={`${product.name} visual reference`}
+              alt={product.name}
+              width={940}
+              height={470}
+              decoding="async"
               className="w-full h-full object-cover"
             />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-              aria-hidden="true"
-            />
-            <div className="absolute bottom-4 left-4 z-10">
-              <span className="bg-[#202a24] text-white font-mono text-[9px] uppercase tracking-wider px-2.5 py-1">
+
+            <div className="bottom-5 left-5 z-10 absolute">
+              <span className="bg-abss-dark/90 text-abss-light text-xs font-semibold uppercase tracking-[0.12em] px-3 py-1.5">
                 {product.category}
-              </span>
-              <span className="ml-2 bg-white/90 text-[#202322] font-mono text-[9px] uppercase tracking-wider px-2 py-0.5">
-                Visual reference
               </span>
             </div>
           </div>
 
-          {/* Details Body */}
-          <div className="p-8 sm:p-10 space-y-6">
-            <div>
-              <p className="eyebrow text-[#d9282f] mb-2">Verified Product</p>
+          {/* Details */}
+          <div className="p-7 sm:p-10">
+
+            <div className="mb-7">
+              <p className="eyebrow text-abss-amber mb-3">
+                Product Details
+              </p>
+
               <h2
                 id="product-modal-title"
-                className="text-3xl sm:text-4xl font-bold text-[#202322] tracking-tight"
+                className="font-serif font-normal tracking-[-0.01em] text-abss-text !mb-0"
               >
                 {product.name}
               </h2>
             </div>
 
-            <p className="text-[#5e635f] text-base leading-relaxed">
+            <p className="text-abss-muted text-[1.0625rem] leading-[1.65] max-w-[60ch]">
               {product.description}
             </p>
 
-            {/* Trade Specifications Notice */}
-            <div className="p-4 bg-[#ece9e1]/60 border-l-2 border-[#d9282f] flex items-start gap-3">
-              <Info size={18} className="text-[#d9282f] flex-none mt-0.5" />
-              <div className="text-xs text-[#5e635f] leading-relaxed">
-                <strong className="block text-[#202322] font-mono uppercase tracking-wider mb-0.5">
-                  Wholesale Trade Specifications
-                </strong>
-                Product specifications, order quantities, and commercial details can be discussed directly with the ABSS Global Corporation team.
-              </div>
+            {/* Specifications */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-abss-border mt-8 border border-abss-border">
+              {Object.entries({
+                'Trade status': product.tradeStatus,
+                'Purity / grade': product.specifications.purityGrade,
+                Packaging: product.specifications.packaging,
+                MOQ: product.specifications.moq,
+                'Shelf life': product.specifications.shelfLife,
+                Storage: product.specifications.storage,
+              })
+                .filter(([, value]) => Boolean(value) && !/^\[.*\]$/.test(value.trim()))
+                .map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="p-4 bg-abss-card"
+                  >
+                    <strong className="block text-abss-text text-xs font-semibold uppercase tracking-[0.12em] mb-2">
+                      {label}
+                    </strong>
+
+                    <span className="text-sm text-abss-muted leading-relaxed">
+                      {value}
+                    </span>
+                  </div>
+                ))}
             </div>
 
-            {/* CTAs */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            {/* Actions */}
+            <div className="pt-7 flex flex-wrap items-center gap-3">
+
               <button
                 type="button"
                 onClick={() => onEnquire(product)}
-                className="button button-red flex-1"
+                className="button button-red flex-1 min-w-[220px]"
               >
                 <span>Enquire About This Product</span>
-                <MoveUpRight size={16} />
+                <ArrowRight size={16} />
               </button>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="button button-outline px-6"
+                className="button button-outline px-7"
               >
                 Close
               </button>
+
             </div>
           </div>
         </div>

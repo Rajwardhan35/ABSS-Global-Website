@@ -1,84 +1,90 @@
-import { ArrowRight, MoveUpRight, ArrowDownRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { companyInfo } from '../../data/company';
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[640px] md:min-h-[720px] bg-[#1b211d] text-white flex items-center overflow-hidden"
+      className="relative min-h-[540px] sm:min-h-[600px] md:min-h-[80vh] bg-abss-dark text-abss-light flex items-center overflow-hidden"
     >
-      {/* Subtle Dark Background Pattern & Gradient */}
+      {/* Uploaded hero background photo */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0d1410]/95 via-[#0d1410]/80 to-[#0d1410]/50 z-10"
-        aria-hidden="true"
-      />
-      
-      {/* Editorial Background Image with Low Opacity */}
-      <div
-        className="absolute inset-0 bg-[url('https://images.pexels.com/photos/4282730/pexels-photo-4282730.jpeg?auto=compress&cs=tinysrgb&h=650&w=940')] bg-cover bg-center opacity-25 scale-105"
+        className="hero-bg-photo absolute inset-0"
         aria-hidden="true"
       />
 
-      {/* Grid line accent */}
+      {/* Forest-green overlay for text readability while keeping bottles visible */}
       <div
-        className="absolute inset-0 z-10 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,0.4) 50%, transparent 50.2%), linear-gradient(0deg, transparent 49.8%, rgba(255,255,255,0.4) 50%, transparent 50.2%)',
-          backgroundSize: '25% 100%, 100% 33.33%',
-        }}
+        className="hero-bg-overlay absolute inset-0"
         aria-hidden="true"
       />
 
-      <div className="page-width relative z-20 py-20">
-        <div className="max-w-3xl">
+      {/* Content */}
+      <div className="page-width relative z-20 py-12 sm:py-20 md:py-24 w-full">
+        <div className="max-w-2xl">
           {/* Eyebrow */}
-          <p className="eyebrow text-[#f08583]">
-            {companyInfo.businessRole} · Est. {companyInfo.establishedYear}
-          </p>
+          <div className="hero-content-reveal">
+            <p className="eyebrow text-abss-gold">
+              {companyInfo.businessRole} · Est. {companyInfo.establishedYear}
+            </p>
+          </div>
 
-          {/* Main Headline */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-6 leading-[1.02]">
-            Quality rooted <br />
-            <em className="font-serif italic font-normal text-white/95">in every drop.</em>
-          </h1>
+          {/* Headline */}
+          <div className="hero-content-reveal hero-content-delay-1">
+            <h1 className="font-serif font-normal tracking-[-0.01em] text-abss-light mb-7">
+              Quality rooted
+              <br />
+              in every drop.
+            </h1>
+          </div>
 
-          {/* Factual Subtitle */}
-          <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl mb-10 font-sans">
-            {companyInfo.name} is a {companyInfo.businessRole.toLowerCase()} of oil products and agricultural commodities, established in {companyInfo.establishedYear}.
-          </p>
+          {/* Description */}
+          <div className="hero-content-reveal hero-content-delay-2">
+            <p className="text-[1.0625rem] text-abss-light/85 leading-[1.65] max-w-[60ch] mb-10">
+              {companyInfo.name} is a{' '}
+              {companyInfo.businessRole.toLowerCase()} of oil products and
+              agricultural commodities, established in{' '}
+              {companyInfo.establishedYear}.
+            </p>
+          </div>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-5">
-            <a href="#products" className="button button-red">
-              <span>View Verified Products</span>
-              <MoveUpRight size={16} />
+          {/* CTAs: one primary button + one text link, uniform ArrowRight */}
+          <div className="hero-content-reveal hero-content-delay-3 flex flex-wrap items-center gap-6">
+            <a href="#products" className="group button button-red">
+              <span>Explore Products</span>
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
+
             <a
               href="#contact"
-              className="button button-outline-light"
+              className="group inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-semibold text-abss-light hover:text-abss-gold transition-colors"
             >
-              <span>Contact ABSS</span>
-              <ArrowRight size={16} />
+              <span className="border-b border-abss-gold pb-1">
+                Make an Enquiry
+              </span>
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
           </div>
         </div>
 
-        {/* Address Location Pill */}
-        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-white/70">
+        {/* Bottom facts strip */}
+        <div className="mt-10 sm:mt-16 md:mt-20 pt-5 sm:pt-6 border-t border-abss-dark-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-[0.12em] text-abss-light-muted">
           <div className="flex items-center gap-2.5">
-            <MapPin size={15} className="text-[#e86a67] flex-none" />
+            <MapPin size={14} className="text-abss-gold flex-none" />
             <span>
-              Company address: {companyInfo.address}
+              {companyInfo.city}, {companyInfo.state}, {companyInfo.country}
             </span>
           </div>
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 text-[#e86a67] hover:text-white transition-colors"
-          >
-            <span>Learn about our company</span>
-            <ArrowDownRight size={15} />
-          </a>
+          <span className="text-abss-gold" aria-hidden="true">
+            ·
+          </span>
+          <span>Est. {companyInfo.establishedYear}</span>
         </div>
       </div>
     </section>
