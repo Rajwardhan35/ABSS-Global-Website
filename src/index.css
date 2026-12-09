@@ -366,16 +366,10 @@ p {
 -------------------------------- */
 
 .hero-bg-photo {
-  background-image: url('/assets/images/hero-oils.jpg');
+  background-image: url('/assets/images/hero-oils.png');
   background-size: cover;
-  background-position: 55% 60%;
+  background-position: center;
   background-repeat: no-repeat;
-}
-
-@media (min-width: 768px) {
-  .hero-bg-photo {
-    background-position: 55% 56%;
-  }
 }
 
 .hero-bg-overlay {
